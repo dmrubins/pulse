@@ -1,0 +1,9 @@
+{
+  "startDate": "2026-01-21",
+  "baseGoals": {
+    "situps": 350,
+    "pullups": 40,
+    "pushups": 100
+  },
+  "autoIncrement": true
+}

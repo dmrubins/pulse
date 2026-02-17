@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// DEPRECATED: Do not use for new entries. Keeping for migration safety unless purged.
+model Exercise {
+  id        String   @id
+  date      String
+  situps    Int      @default(0)
+  pullups   Int      @default(0)
+  pushups   Int      @default(0)
+  timestamp DateTime @default(now())
+}
+
+model ExerciseEntry {
+  id           String   @id @default(cuid())
+  date         String   // YYYY-MM-DD
+  timestamp    DateTime @default(now())
+  
+  group        String   // e.g., "Abs", "Arms", "Chest"
+  type         String   // e.g., "Situps", "Planks", "Pullups"
+  value        Int      // Reps or Seconds
+  goalSnapshot Int      // The goal at the time of entry
+}
+
+model ExerciseGroup {
+  id        Int    @id @default(autoincrement())
+  name      String @unique // "Abs"
+  target    Int    // Current Daily Goal (e.g., 350)
+  exercises String // Comma-separated list: "Situps,Planks"
+}
+
+model Settings {
+  id            Int     @id @default(autoincrement())
+  startDate     String
+  // old base goals removed; now handled by ExerciseGroup.target
+  autoIncrement Boolean @default(true) 
+}
+
+model Token {
+  id            Int     @id @default(autoincrement())
+  access_token  String
+  refresh_token String?
+  expiry_date   BigInt  // Storing timestamp as BigInt
+}
