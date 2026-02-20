@@ -12,12 +12,6 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// --- CONSTANTS ---
-const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-const CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
-
-// --- HELPERS ---
-
 // Helper to get tokens
 const getTokens = async () => {
     const tokenRecord = await prisma.token.findUnique({ where: { id: 1 } });
